@@ -1,0 +1,40 @@
+name: Smoke test all 3 modes
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: mode=generate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nanolaba/nrg-action@v1
+        with:
+          file: README.src.md
+          mode: generate
+
+  check:
+    name: mode=check (no drift expected)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nanolaba/nrg-action@v1
+        with:
+          file: README.src.md
+          mode: check
+
+  validate:
+    name: mode=validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nanolaba/nrg-action@v1
+        with:
+          file: README.src.md
+          mode: validate
