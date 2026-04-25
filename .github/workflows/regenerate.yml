@@ -1,0 +1,31 @@
+name: Regenerate README via nrg-action
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: nrg
+        uses: nanolaba/nrg-action@v1
+        with:
+          file: README.src.md
+      - name: Show outputs
+        run: |
+          echo "Resolved NRG version: ${{ steps.nrg.outputs.version }}"
+          echo "Changed files:"
+          printf '%s\n' "${{ steps.nrg.outputs.changed-files }}"
+      - name: Confirm generated files exist
+        run: |
+          ls -la README.md README.ru.md
+          echo "--- README.md ---"
+          head -10 README.md
+          echo "--- README.ru.md ---"
+          head -10 README.ru.md
