@@ -8,3 +8,5 @@ Verifies that `nanolaba/nrg-action` regenerates this README in CI.
 ## Status
 
 If you can read this in both `README.md` and `README.ru.md`, the action works.
+
+<!-- contributor edited README.md directly without updating .src.md -->
