@@ -3,6 +3,7 @@ name: Smoke test all 3 modes
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -20,7 +21,7 @@ jobs:
           mode: generate
 
   check:
-    name: mode=check (no drift expected)
+    name: mode=check (fails on drift)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
